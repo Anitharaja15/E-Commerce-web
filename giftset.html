@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+
+<!-- icons-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+ 
+  <link rel = "stylesheet" href = "http://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css">
+<style>
+		
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: white;
+}
+
+/* NAVBAR */
+/* ===== SAFE CUSTOM NAVBAR (NO BOOTSTRAP CLASH) ===== */
+
+.fx-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #fff;
+  border-bottom: 2px solid #d60000;
+  top: 0;
+  z-index: 1000;
+}
+
+.fx-logo {
+  font-size: 36px;
+  font-family: Georgia, serif;
+}
+
+.fx-menu {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.fx-menu li {
+  font-weight: 600;
+  color: #445;
+  cursor: pointer;
+}
+
+.fx-new {
+  background: #e7ffe7;
+  color: #0a8;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.fx-pill {
+  background: #ffeb00;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+.fx-icons {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.fx-cart-wrap {
+  position: relative;
+}
+
+.fx-cart {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: orange;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+.fx-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #fff;
+  border-bottom: 2px solid #d60000;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+/* images*/
+.all-products {
+  padding: 40px 60px;
+}
+
+.product-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+.product-card img {
+  width: 70%;
+  border-radius: 14px;
+  margin-bottom: 15px;
+}
+
+.product-card h4 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.product-card p {
+  font-size: 14px;
+  color: #666;
+}
+
+.rating {
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.rating span {
+  color: #ff7a00;
+  cursor: pointer;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 8px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .product-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .product-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* footer */
+
+.safe-footer {
+  background: #ffcf9c;
+  padding: 50px 60px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.safe-footer-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.safe-footer-col h4,
+.safe-footer-app h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.safe-footer-col a {
+  display: block;
+  text-decoration: none;
+  color: #000;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.safe-footer-col a:hover {
+  text-decoration: underline;
+}
+
+.safe-footer-app-btns {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.safe-footer-app-btns img {
+  height: 40px;
+  cursor: pointer;
+}
+
+.safe-footer-app p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.safe-footer-subscribe {
+  display: flex;
+  gap: 10px;
+}
+
+.safe-footer-subscribe input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+.safe-footer-subscribe button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+
+
+</style>
+</head>
+<body>
+
+
+
+  <!-- NAVBAR -->
+<nav class="fx-navbar">
+  <div class="fx-logo">foxtale</div>
+
+  <ul class="fx-menu">
+    <a href="index.html"><li>Home</li></a>
+    <a href="serum.html"><li>Serums <span class="fx-new">NEW</span></li></a>
+    <li>Bodycare <span class="fx-pill">HULA HOOP</span></li>
+    <a href="giftset.html"><li>Gift Sets</li></a>
+    <a href="about.html"><li>About</li></a>
+  </ul>
+
+  <div class="fx-icons">
+    <i class="fa fa-search"></i>
+    <i class="fa fa-bolt"></i>
+    <span class="fx-cart-wrap">
+      <i class="fa fa-shopping-cart"></i>
+      <span class="fx-cart">0</span>
+    </span>
+  </div>
+</nav>
+
+
+
+<!--images-->
+<img src="gift.jpg" width="100%">
+
+
+
+
+<div class="all-products">
+  <h2>All Products</h2>
+
+  <div class="product-row">
+
+    <!-- CARD 1 -->
+    <div class="product-card">
+      <img src="gift1.jpg" alt="">
+      <h4>On the Glow Travel Kit</h4>
+      <p>Travel light, glow bright – anywhere, anytime.</p>
+      <div class="rating">⭐ 5.0 <span>See Reviews</span></div>
+      <div class="price-row">
+        <span class="price">₹ 899</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="product-card">
+      <img src="gift2.jpg" alt="">
+      <h4>Oil-Free Radiance Travel Kit</h4>
+      <p>Your all-in-one glow & lip love essentials.</p>
+      <div class="rating">⭐ 5.0 <span>See Reviews</span></div>
+      <div class="price-row">
+        <span class="price">₹ 899</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="product-card">
+      <img src="gift3.jpg" alt="">
+      <h4>Heart-Shaped Pouch Gift Kit</h4>
+      <p>Your all-in-one glow & lip love essentials.</p>
+      <div class="rating">⭐ 5.0 <span>See Reviews</span></div>
+      <div class="price-row">
+        <span class="price">₹ 799</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+
+<!-- footer-->
+
+<footer class="safe-footer" style="margin-top:-20px">
+
+  <div class="safe-footer-inner">
+
+    <!-- Column 1 -->
+    <div class="safe-footer-col">
+      <h4>Order & Support</h4>
+      <a href="#">Track My Order</a>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="safe-footer-col">
+      <h4>Information</h4>
+      <a href="#">Shipping & Returns</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">FAQs</a>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="safe-footer-col">
+      <h4>Contact Us</h4>
+      <a href="#">Affiliate Program</a>
+      <a href="#">Get in touch</a>
+      <a href="#">Store Locator</a>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="safe-footer-app">
+      <h4>Download the App now.</h4>
+
+      <div class="safe-footer-app-btns">
+
+
+        <img src="app1.jpeg" alt="App Store">
+        <img src="app2.jpeg" alt="Google Play">
+      </div>
+
+      <p>
+        Stay up to date with our latest offers and product launches & be the
+        first to get exclusive offers and sale information
+      </p>
+
+      
+    </div>
+
+  </div>
+
+</footer>
+</body>
+</html>

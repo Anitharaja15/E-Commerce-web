@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foxtale Page</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+
+<!-- icons-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+ 
+  <link rel = "stylesheet" href = "http://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css">
+<style>
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: white;
+}
+
+/* NAVBAR */
+/* ===== SAFE CUSTOM NAVBAR (NO BOOTSTRAP CLASH) ===== */
+
+.fx-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #fff;
+  border-bottom: 2px solid #d60000;
+  top: 0;
+  z-index: 1000;
+}
+
+.fx-logo {
+  font-size: 36px;
+  font-family: Georgia, serif;
+}
+
+.fx-menu {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.fx-menu li {
+  font-weight: 600;
+  color: #445;
+  cursor: pointer;
+}
+
+.fx-new {
+  background: #e7ffe7;
+  color: #0a8;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.fx-pill {
+  background: #ffeb00;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+.fx-icons {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.fx-cart-wrap {
+  position: relative;
+}
+
+.fx-cart {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: orange;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+
+
+/* CAROUSEL */
+.carousel-container {
+  margin: 30px auto;
+  max-width: 100%;
+}
+
+.carousel-item img {
+  height: 420px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+/* PRODUCT GRID (5 IN A ROW) */
+.product-section {
+  padding: 40px;
+  background: white;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+  width: 140px;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.product-card h4 {
+  font-size: 15px;
+}
+
+.desc {
+  font-size: 13px;
+  color: #555;
+}
+
+.rating {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 6px 18px;
+  border-radius: 8px;
+}
+
+/* RESPONSIVE */
+.promo-carousel-wrap {
+  width: 95%;
+  margin: 0 auto;
+}
+
+
+/* ssproducts five */
+
+/* ===== FOXTale Spotlight (Scoped – No Clash) ===== */
+
+.fx-spotlight {
+  background: #ffd2a1;
+  padding: 50px 40px;
+  
+}
+
+.fx-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.fx-header h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.fx-header a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #000;
+}
+
+.fx-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 22px;
+}
+
+.fx-card {
+  background: transparent;
+}
+
+.fx-img {
+  height: 280px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fx-img img {
+  height: 220px;
+}
+.product-card img {
+  width: 100%;
+  height: 180px;          /* adjust height if needed */
+  object-fit: cover;     /* fills the card nicely */
+  border-radius: 14px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* Backgrounds */
+.fx-bg-orange { background: #ffd48a; }
+.fx-bg-yellow { background: #fff4a3; }
+.fx-bg-pink   { background: #ffd1dc; }
+.fx-bg-purple { background: #efd9ff; }
+
+.fx-card h4 {
+  font-size: 15px;
+  margin: 12px 0 4px;
+}
+
+.fx-card p {
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.fx-rating {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.fx-rating span {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.fx-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fx-bottom button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 8px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .fx-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .fx-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .fx-grid { grid-template-columns: 1fr; }
+}
+.fx-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Push price + button to same baseline */
+.fx-bottom {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+
+/* ===== HULA HOOP BODY CARE (SCOPED) ===== */
+
+.hh-bodycare {
+  padding: 60px 40px;
+  background: #fff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Banner */
+/* Grid */
+.hh-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* Card */
+
+.hh-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Push bottom section down */
+.hh-bottom {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Optional: keep coupon at bottom too */
+.hh-code {
+  margin-top: 8px;
+}
+
+.hh-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.hh-img {
+  height: 220px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.hh-img img {
+  height: 180px;
+}
+
+/* Backgrounds */
+.bg-lavender { background: #e7ddff; }
+.bg-pink { background: #ffd1dc; }
+.bg-peach { background: #ffe1c6; }
+.bg-purple { background: #e5d6ff; }
+
+.hh-card h4 {
+  font-size: 15px;
+  margin: 8px 0 4px;
+}
+
+.hh-card p {
+  font-size: 13px;
+  color: #555;
+}
+
+.hh-rating {
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.hh-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hh-bottom button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.hh-code {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #ff2d8c;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .hh-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .hh-grid { grid-template-columns: 1fr; }
+  .hh-banner { flex-direction: column; gap: 20px; }
+}
+
+/* third carousel */
+.safe-carousel-wrapper {
+  max-width: 95%;
+  margin: 30px auto;
+}
+
+.safe-carousel-wrapper .safe-carousel-img {
+  height: 380px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* masktan */
+.oilfree-section {
+  padding: 40px 60px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.oilfree-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.oilfree-header h2 {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.oilfree-seeall {
+  color: #ff7a5c;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.oilfree-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.oilfree-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 18px;
+  padding: 18px;
+  position: relative;
+}
+
+.oilfree-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-size: 12px;
+  color: #ff2d9f;
+  font-weight: 600;
+}
+
+.oilfree-img {
+  height: 260px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.oilfree-img img {
+  max-height: 220px;
+  max-width: 100%%;
+}
+
+
+
+.oilfree-card h4 {
+  font-size: 16px;
+  margin: 10px 0 6px;
+}
+
+.oilfree-desc {
+  font-size: 14px;
+  color: #777;
+}
+
+.oilfree-rating {
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.oilfree-rating a {
+  color: #ff7a5c;
+  text-decoration: none;
+  margin-left: 6px;
+}
+
+.oilfree-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.oilfree-price {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.oilfree-footer button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 6px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* footer */
+
+.safe-footer {
+  background: #ffcf9c;
+  padding: 50px 60px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.safe-footer-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.safe-footer-col h4,
+.safe-footer-app h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.safe-footer-col a {
+  display: block;
+  text-decoration: none;
+  color: #000;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.safe-footer-col a:hover {
+  text-decoration: underline;
+}
+
+.safe-footer-app-btns {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.safe-footer-app-btns img {
+  height: 40px;
+  cursor: pointer;
+}
+
+.safe-footer-app p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.safe-footer-subscribe {
+  display: flex;
+  gap: 10px;
+}
+
+.safe-footer-subscribe input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+.safe-footer-subscribe button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="fx-navbar">
+  <div class="fx-logo">foxtale</div>
+
+  <ul class="fx-menu">
+    <a href="index.html"><li>Home</li></a>
+    <a href="serum.html"><li>Serums <span class="fx-new">NEW</span></li></a>
+    <li>Bodycare <span class="fx-pill">HULA HOOP</span></li>
+    <a href="giftset.html"><li>Gift Sets</li></a>
+    <a href="about.html"><li>About</li></a>
+  </ul>
+
+  <div class="fx-icons">
+    <i class="fa fa-search"></i>
+    <i class="fa fa-bolt"></i>
+    <span class="fx-cart-wrap">
+      <i class="fa fa-shopping-cart"></i>
+      <span class="fx-cart">0</span>
+    </span>
+  </div>
+</nav>
+
+<!-- MAIN CAROUSEL -->
+<div class=" carousel-container" style="margin-top: -1px;">
+  <div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active"><img src="prjtcarosel1.jpg" class="d-block w-100"></div>
+      <div class="carousel-item"><img src="prjtcarosel2.jpg" class="d-block w-100"></div>
+      <div class="carousel-item"><img src="prjtcarosel3.jpg" class="d-block w-100"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT SECTION -->
+
+
+
+
+<section class="product-section" style="margin-top: -31px">
+  <div class="product-grid">
+
+    <div class="product-card">
+      <a href="glutaserum.html"><img src="firstproduct.jpg"></a>
+      <h4>10% Vit C – Gluta Serum</h4>
+      <p class="desc">Brightens skin</p>
+      <div class="rating">⭐ 4.9</div>
+      <div class="price-row"><span>₹645</span><button>Add</button></div>
+    </div>
+
+    <div class="product-card">
+      <a href="detan.html"><img src="secondproduct.jpg"></a>
+      <h4>De-Tan Mask</h4>
+      <p class="desc">Detans & brightens</p>
+      <div class="rating">⭐ 4.7</div>
+      <div class="price-row"><span>₹545</span><button>Add</button></div>
+    </div>
+
+    <div class="product-card">
+      <a href="overnightmask.html"><img src="thirdproduct1.jpg"></a>
+      <h4>Overnight Glow Mask</h4>
+      <p class="desc">Salon-like brightening facial</p>
+      <div class="rating">⭐ 4.7</div>
+      <div class="price-row"><span>₹595</span><button>Add</button></div>
+    </div>
+
+    <div class="product-card">
+      <a href="claymask.html"><img src="fourthproduct1.jpg"></a>
+      <h4>Cherry-Collagen Clay Mask</h4>
+      <p class="desc">Plumps, firms & hydrates skin</p>
+      <div class="rating">⭐ 4.7</div>
+      <div class="price-row"><span>₹649</span><button>Add</button></div>
+    </div>
+
+    <div class="product-card">
+      <a href="brightness.html"><img src="ss6.jpg"></a>
+      <h4>De-Tan Mask</h4>
+      <p class="desc">Detans & brightens</p>
+      <div class="rating">⭐ 4.7</div>
+      <div class="price-row"><span>₹649</span><button>Add</button></div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- PROMO CAROUSEL -->
+<div class="promo-carousel-wrap my-5">
+
+  <div id="promoCarousel" class="carousel slide"
+       data-bs-ride="carousel"
+       data-bs-interval="4000">
+
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="2"></button>
+    </div>
+
+    <!-- Slides -->
+    <div class="carousel-inner rounded-4 overflow-hidden">
+      <div class="carousel-item active">
+        <img src="sunscreen1.jpg" class="d-block w-100" alt="Banner 1">
+      </div>
+
+      <div class="carousel-item">
+        <img src="sunscreen2.jpg" class="d-block w-100" alt="Banner 2">
+      </div>
+
+      <div class="carousel-item">
+        <img src="sunscreen3.jpg" class="d-block w-100" alt="Banner 3">
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button"
+            data-bs-target="#promoCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button"
+            data-bs-target="#promoCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</div>
+
+<!-- ssproducts five -->
+
+<section class="fx-spotlight">
+  <div class="fx-header">
+    <h2>Glow Spotlight</h2>
+    <a href="#">See All</a>
+  </div>
+
+  <div class="fx-grid">
+
+    <!-- Card 1 -->
+    <div class="fx-card">
+      <div class="fx-img fx-bg-orange">
+        <a href="ssglow.html"><img src="ss1.jpg" alt=""></a>
+      </div>
+      <h4>Glow Sunscreen SPF 50, In-Vivo Tested with PA++++</h4>
+      <p>Prevents tan & boosts glow</p>
+      <div class="fx-rating">⭐ 4.8 <span>See Reviews</span></div>
+      <div class="fx-bottom">
+        <span>₹349</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="fx-card">
+      <div class="fx-img fx-bg-yellow">
+        <a href="ssmatte.html"><img src="ss2.jpg"></a>
+      </div>
+      <h4>SPF 70 Matte Finish Sunscreen for Oily Skin</h4>
+      <p>8-hour oil-free sun protection</p>
+      <div class="fx-rating">⭐ 4.8 <span>See Reviews</span></div>
+      <div class="fx-bottom">
+        <span>₹495</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="fx-card">
+      <div class="fx-img fx-bg-yellow">
+        <a href="ssdewy.html"><img src="ss3.jpg"></a>
+      </div>
+      <h4>SPF 70 Dewy Finish Sunscreen for Dry Skin</h4>
+      <p>Dewy finish, sun protection</p>
+      <div class="fx-rating">⭐ 4.8 <span>See Reviews</span></div>
+      <div class="fx-bottom">
+        <span>₹495</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="fx-card">
+      <div class="fx-img fx-bg-pink">
+        <a href="glutaserum.html"><img src="ss4.jpg"></a>
+      </div>
+      <h4>10% Vit C – Gluta Advanced Brightening Serum</h4>
+      <p>Brightens skin in 8 ways</p>
+      <div class="fx-rating">⭐ 4.9 <span>See Reviews</span></div>
+      <div class="fx-bottom">
+        <span>₹645</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="fx-card">
+      <div class="fx-img fx-bg-purple">
+        <a href="detan.html"><img src="ss5.jpg"></a>
+      </div>
+      <h4>Skin Radiance Cleanser</h4>
+      <p>Detans & brightens</p>
+      <div class="fx-rating">⭐ 4.7 <span>See Reviews</span></div>
+      <div class="fx-bottom">
+        <span>₹545</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= BODY CARE SECTION ================= -->
+<section class="hh-bodycare">
+
+  <!-- Banner -->
+  <div class="hh-banner" style="margin-top:-40px">
+    <center><img src="hulahoop.jpg"></center>
+  </div>
+
+  <!-- Header -->
+  
+
+  <!-- Product Grid -->
+  <div class="hh-grid">
+
+    <!-- Card 1 -->
+    <div class="hh-card">
+      <div class="hh-img bg-lavender">
+        <a href="acidexfoliation.html"><img src="body1.jpg" alt=""></a>
+      </div>
+      <h4>2% Salicylic Acid Exfoliating Body Wash</h4>
+      <p>Gently exfoliates for smoother, acne-free skin</p>
+      <div class="hh-rating">⭐ 4.8 <span>(145 reviews)</span></div>
+      <div class="hh-bottom">
+        <span>₹399</span>
+        <button>+ ADD</button>
+      </div>
+      <div class="hh-code">💗 GLOW15</div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="hh-card">
+      <div class="hh-img bg-pink">
+        <a href="brighteningbodywash.html"><img src="body2.jpg"></a>
+      </div>
+      <h4>Brightening Body Wash</h4>
+      <p>Exfoliates tan & brightens skin</p>
+      <div class="hh-rating">⭐ 4.8 <span>(121 reviews)</span></div>
+      <div class="hh-bottom">
+        <span>₹399</span>
+        <button>+ ADD</button>
+      </div>
+      <div class="hh-code">💗 GLOW15</div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="hh-card">
+      <div class="hh-img bg-peach">
+        <a href="bodylotion.html"><img src="body3.jpg"></a>
+      </div>
+      <h4>Brightening Body Lotion with Niacinamide & Kojic Acid</h4>
+      <p>4-in-1 body lotion</p>
+      <div class="hh-rating">⭐ 4.7 <span>(88 reviews)</span></div>
+      <div class="hh-bottom">
+        <span>₹499</span>
+        <button>+ ADD</button>
+      </div>
+      <div class="hh-code">💗 GLOW15</div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="hh-card">
+      <div class="hh-img bg-purple">
+        <a href="bodyscrub.html"><img src="body4.jpg"></a>
+      </div>
+      <h4>Exfoliating Body Scrub with 2% Lactic Acid</h4>
+      <p>Gently exfoliates for smoother skin</p>
+      <div class="hh-rating">⭐ 5.0 <span>(8 reviews)</span></div>
+      <div class="hh-bottom">
+        <span>₹649</span>
+        <button>+ ADD</button>
+      </div>
+      <div class="hh-code">💗 GLOW15</div>
+    </div>
+
+  </div>
+</section>
+<!-- SAFE CAROUSEL WRAPPER -->
+<div class="safe-carousel-wrapper">
+
+  <div id="safeCarousel01" class="carousel slide" data-bs-ride="carousel">
+    
+    <div class="carousel-inner">
+      <!-- Image 1 -->
+      <div class="carousel-item active">
+        <img src="thirdcaro1.jpg" class="d-block w-100 safe-carousel-img" alt="Image 1">
+      </div>
+
+      <!-- Image 2 -->
+      <div class="carousel-item">
+        <img src="thirdcaro2.jpg" class="d-block w-100 safe-carousel-img" alt="Image 2">
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#safeCarousel01" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#safeCarousel01" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+  </div>
+
+</div>
+
+<!-- mask tan -->
+<section class="oilfree-section" style="margin-top:-30px">
+
+  <div class="oilfree-header">
+    <h2>Oil-Free Radiance</h2>
+    <a href="#" class="oilfree-seeall">See All</a>
+  </div>
+
+  <div class="oilfree-grid">
+
+    <!-- CARD 1 -->
+    <div class="oilfree-card">
+      <span class="oilfree-badge">BESTSELLER</span>
+
+      <div class="oilfree-img bg-pattern-1">
+        <a href="niacinamide.html"><img src="serum.jpg" alt=""></a>
+      </div>
+
+      <h4>12% Niacinamide Clarifying Serum</h4>
+      <p class="oilfree-desc">Deletes 7 signs of acne & acne marks</p>
+
+      <div class="oilfree-rating">
+        ⭐ 4.8 <a href="#">See Reviews</a>
+      </div>
+
+      <div class="oilfree-footer">
+        <span class="oilfree-price">₹ 645</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="oilfree-card">
+      <span class="oilfree-badge">BESTSELLER</span>
+
+      <div class="oilfree-img bg-pattern-2">
+        <a href="detan.html"><img src="mask.jpg" alt=""></a>
+      </div>
+
+      <h4>Skin Radiance De-Tan Mask</h4>
+      <p class="oilfree-desc">Detans & brightens</p>
+
+      <div class="oilfree-rating">
+        ⭐ 4.7 <a href="#">See Reviews</a>
+      </div>
+
+      <div class="oilfree-footer">
+        <span class="oilfree-price">₹ 545</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="oilfree-card">
+      <span class="oilfree-badge">BESTSELLER</span>
+
+      <div class="oilfree-img bg-pattern-3">
+        <a href="fashwash.html"><img src="facewash.jpg" alt=""></a>
+      </div>
+
+      <h4>Oil & Acne Control Face Wash</h4>
+      <p class="oilfree-desc">Oil & acne-free skin in 7 days</p>
+
+      <div class="oilfree-rating">
+        ⭐ 4.8 <a href="#">See Reviews</a>
+      </div>
+
+      <div class="oilfree-footer">
+        <span class="oilfree-price">₹ 329</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- footer-->
+
+<footer class="safe-footer">
+
+  <div class="safe-footer-inner">
+
+    <!-- Column 1 -->
+    <div class="safe-footer-col">
+      <h4>Order & Support</h4>
+      <a href="#">Track My Order</a>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="safe-footer-col">
+      <h4>Information</h4>
+      <a href="#">Shipping & Returns</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">FAQs</a>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="safe-footer-col">
+      <h4>Contact Us</h4>
+      <a href="#">Affiliate Program</a>
+      <a href="#">Get in touch</a>
+      <a href="#">Store Locator</a>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="safe-footer-app">
+      <h4>Download the App now.</h4>
+
+      <div class="safe-footer-app-btns">
+
+
+        <img src="app1.jpeg" alt="App Store">
+        <img src="app2.jpeg" alt="Google Play">
+      </div>
+
+      <p>
+        Stay up to date with our latest offers and product launches & be the
+        first to get exclusive offers and sale information
+      </p>
+
+      
+    </div>
+
+  </div>
+
+</footer>
+
+</body>
+</html>

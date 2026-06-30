@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+	 <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" type="text/css" href="bootstrap.min.css">
+<style>
+
+	* {
+box-sizing: border-box;
+font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+body {
+margin: 0;
+background: white;
+}
+
+/* NAVBAR */
+/* ===== SAFE CUSTOM NAVBAR (NO BOOTSTRAP CLASH) ===== */
+
+.fx-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #fff;
+  border-bottom: 2px solid #d60000;
+  top: 0;
+  z-index: 1000;
+}
+
+.fx-logo {
+  font-size: 36px;
+  font-family: Georgia, serif;
+}
+
+.fx-menu {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.fx-menu li {
+  font-weight: 600;
+  color: #445;
+  cursor: pointer;
+}
+
+.fx-new {
+  background: #e7ffe7;
+  color: #0a8;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.fx-pill {
+  background: #ffeb00;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+.fx-icons {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.fx-cart-wrap {
+  position: relative;
+}
+
+.fx-cart {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: orange;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+/* product*/
+
+.product-carousel-wrapper {
+  width: 420px;        /* match your image width */
+  height: 520px;       /* match your image height */
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#productCarousel {
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-inner,
+.carousel-item {
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;   /* keeps image ratio */
+  background-color: #fff;
+}
+---------------------------
+.product-section {
+  margin-top: 40px;
+}
+
+.product-info {
+  padding-left: 40px;
+}
+
+.product-title {
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.product-sub {
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.price {
+  font-size: 32px;
+  color: #ff6a00;
+  font-weight: 700;
+}
+
+.mrp {
+  font-size: 13px;
+  color: #777;
+}
+
+.product-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #444;
+  margin-bottom: 25px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.chips {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.chip {
+  padding: 8px 14px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-size: 13px;
+  background: #fff;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.label {
+  width: 100px;
+  color: #888;
+}
+
+.pill {
+  background: #ff8a65;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+}
+
+
+
+	/* footer */
+
+.safe-footer {
+  background: #ffcf9c;
+  padding: 50px 60px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.safe-footer-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.safe-footer-col h4,
+.safe-footer-app h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.safe-footer-col a {
+  display: block;
+  text-decoration: none;
+  color: #000;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.safe-footer-col a:hover {
+  text-decoration: underline;
+}
+
+.safe-footer-app-btns {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.safe-footer-app-btns img {
+  height: 40px;
+  cursor: pointer;
+}
+
+.safe-footer-app p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.safe-footer-subscribe {
+  display: flex;
+  gap: 10px;
+}
+
+.safe-footer-subscribe input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+.safe-footer-subscribe button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+/* ===== FIXED BOTTOM PRODUCT BAR ===== */
+
+.product-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border-top: 1px solid #ddd;
+  z-index: 9999;
+  box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+}
+
+.pb-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Product info */
+.pb-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pb-product img {
+  width: 48px;
+  height: auto;
+}
+
+.pb-product span {
+  font-size: 14px;
+  font-weight: 600;
+  max-width: 380px;
+}
+
+/* Buttons */
+.pb-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.pb-cart {
+  background: #fff;
+  border: 2px solid #000;
+  padding: 10px 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pb-buy {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 10px 28px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .pb-inner {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pb-product span {
+    font-size: 13px;
+    max-width: 100%;
+  }
+
+  .pb-actions {
+    width: 100%;
+  }
+
+  .pb-actions button {
+    flex: 1;
+  }
+}
+
+/* Prevent content hiding behind bar */
+body {
+  padding-bottom: 90px;
+}
+
+
+/* Important: prevent footer overlap */
+
+</style>
+</head>
+<body>
+
+
+<!-- NAVBAR -->
+<nav class="fx-navbar">
+  <div class="fx-logo">foxtale</div>
+
+  <ul class="fx-menu">
+    <a href="index.html"><li>Home</li></a>
+    <a href="serum.html"><li>Serums <span class="fx-new">NEW</span></li></a>
+    <li>Bodycare <span class="fx-pill">HULA HOOP</span></li>
+    <a href="giftset.html"><li>Gift Sets</li></a>
+    <a href="about.html"><li>About</li></a>
+  </ul>
+
+  <div class="fx-icons">
+    <i class="fa fa-search"></i>
+    <i class="fa fa-bolt"></i>
+    <span class="fx-cart-wrap">
+      <i class="fa fa-shopping-cart"></i>
+      <span class="fx-cart">0</span>
+    </span>
+  </div>
+</nav>
+<!-- product-->
+
+
+
+<div class="container product-section">
+  <div class="row align-items-start">
+
+    <!-- LEFT: IMAGE CAROUSEL -->
+    <div class="col-md-5">
+      <div class="product-carousel-wrapper">
+        <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="ss3.jpg" class="carousel-img">
+            </div>
+            <div class="carousel-item">
+              <img src="ssdewy1.jpg" class="carousel-img">
+            </div>
+            <div class="carousel-item">
+              <img src="ssdewy2.jpg" class="carousel-img">
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: PRODUCT DETAILS -->
+    <div class="col-md-7 product-info">
+
+      <h1 class="product-title">SPF 70 Dewy Finish Sunscreen for Dry Skin</h1>
+      <p class="product-sub">
+        5 days to brighter skin, 33 days to blemish-free skin | 30 ml
+      </p>
+
+      <div class="price-row">
+        <span class="price">₹ 495</span>
+        <span class="mrp">MRP: 495 inclusive of all taxes</span>
+      </div>
+
+      <p class="product-desc">
+        This brightening serum with 15% L-Ascorbic Acid, the purest form of Vitamin C, and Vitamin E delivers visible glow in just 5 days. It goes 4x deeper to fade dark spots, reduce pigmentation, even skin tone, and boost radiance — faster than regular Vitamin C serums. Lightweight, rich in emollients, and suitable for all skin types, it gives 5 glowing benefits in 5 weeks. 
+      </p>
+
+      <h4 class="section-title">Product Details</h4>
+
+      <div class="chips">
+        <span class="chip">⭐ Glow boosting</span>
+        <span class="chip">🔴 Pigmentation</span>
+        <span class="chip">🧬 Collagen production</span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">Ingredients</span>
+        <span class="pill">15% L-Ascorbic Acid</span>
+        <span class="pill">1% Vitamin E</span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">For</span>
+        <span>All Skin Types</span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">Routine</span>
+        <span>Use daily in the morning and at night</span>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+
+<!-- footer-->
+
+<footer class="safe-footer" style="margin-bottom: -20px;">
+
+  <div class="safe-footer-inner">
+
+    <!-- Column 1 -->
+    <div class="safe-footer-col">
+      <h4>Order & Support</h4>
+      <a href="#">Track My Order</a>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="safe-footer-col">
+      <h4>Information</h4>
+      <a href="#">Shipping & Returns</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">FAQs</a>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="safe-footer-col">
+      <h4>Contact Us</h4>
+      <a href="#">Affiliate Program</a>
+      <a href="#">Get in touch</a>
+      <a href="#">Store Locator</a>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="safe-footer-app">
+      <h4>Download the App now.</h4>
+
+      <div class="safe-footer-app-btns">
+
+
+       <img src="app1.jpeg" alt="App Store">
+        <img src="app2.jpeg" alt="Google Play">
+      </div>
+
+      <p>
+        Stay up to date with our latest offers and product launches & be the
+        first to get exclusive offers and sale information
+      </p>
+
+      
+    </div>
+
+  </div>
+
+</footer>
+<div class="product-bottom-bar">
+  <div class="pb-inner">
+
+    <div class="pb-product">
+      <img src="ss3.jpg" alt="Product">
+      <span>SPF 70 Dewy Finish Sunscreen for Dry Skin</span>
+    </div>
+
+    <div class="pb-actions">
+      <button class="pb-cart">ADD TO CART</button>
+      <button class="pb-buy">BUY NOW</button>
+    </div>
+
+  </div>
+</div>
+
+
+</body>
+</html>

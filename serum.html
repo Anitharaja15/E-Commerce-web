@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Serums</title>
+
+
+<!-- icons-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+ 
+  <link rel = "stylesheet" href = "http://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css">
+<style>
+		
+* {
+box-sizing: border-box;
+font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+body {
+margin: 0;
+background: white;
+}
+
+/* NAVBAR */
+/* ===== SAFE CUSTOM NAVBAR (NO BOOTSTRAP CLASH) ===== */
+
+.fx-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #fff;
+  border-bottom: 2px solid #d60000;
+  
+  top: 0;
+  z-index: 1000;
+}
+
+.fx-logo {
+  font-size: 36px;
+  font-family: Georgia, serif;
+}
+
+.fx-menu {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.fx-menu li {
+  font-weight: 600;
+  color: #445;
+  cursor: pointer;
+}
+
+.fx-new {
+  background: #e7ffe7;
+  color: #0a8;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.fx-pill {
+  background: #ffeb00;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+.fx-icons {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.fx-cart-wrap {
+  position: relative;
+}
+
+.fx-cart {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: orange;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+/* products */
+
+.serum-section {
+  padding: 40px 60px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.section-title {
+  font-size: 26px;
+  margin-bottom: 25px;
+}
+
+.serum-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* ✅ ONLY 4 PER ROW */
+  gap: 30px;
+}
+
+.serum-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 18px;
+  padding: 18px;
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ff7a00;
+}
+
+.badge.blue { color: #4b5cff; }
+.badge.orange { color: #ff3c00; }
+
+.serum-img {
+  height: 260px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.serum-img img {
+  max-height: 260px;
+}
+
+
+
+.serum-card h4 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.serum-card p {
+  font-size: 14px;
+  color: #777;
+}
+
+.rating {
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.rating a {
+  color: #ff7a00;
+  text-decoration: none;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bottom button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 6px 18px;
+  border-radius: 8px;
+}
+
+/* footer */
+
+.safe-footer {
+  background: #ffcf9c;
+  padding: 50px 60px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.safe-footer-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.safe-footer-col h4,
+.safe-footer-app h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.safe-footer-col a {
+  display: block;
+  text-decoration: none;
+  color: #000;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.safe-footer-col a:hover {
+  text-decoration: underline;
+}
+
+.safe-footer-app-btns {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.safe-footer-app-btns img {
+  height: 40px;
+  cursor: pointer;
+}
+
+.safe-footer-app p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.safe-footer-subscribe {
+  display: flex;
+  gap: 10px;
+}
+
+.safe-footer-subscribe input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+.safe-footer-subscribe button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+	</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="fx-navbar">
+  <div class="fx-logo">foxtale</div>
+
+  <ul class="fx-menu">
+    <a href="index.html"><li>Home</li></a>
+    <a href="serum.html"><li>Serums <span class="fx-new">NEW</span></li></a>
+    <li>Bodycare <span class="fx-pill">HULA HOOP</span></li>
+    <a href="giftset.html"><li>Gift Sets</li></a>
+    <a href="about.html"><li>About</li></a>
+  </ul>
+
+  <div class="fx-icons">
+    <i class="fa fa-search"></i>
+    <i class="fa fa-bolt"></i>
+    <span class="fx-cart-wrap">
+      <i class="fa fa-shopping-cart"></i>
+      <span class="fx-cart">0</span>
+    </span>
+  </div>
+</nav>
+
+<!-- Products-->
+
+<section class="serum-section" style="margin-top:-10px">
+  <h2 class="section-title">Face Serums</h2>
+
+  <div class="serum-grid">
+
+    <!-- CARD 1 -->
+    <div class="serum-card">
+      <span class="badge" style="background: white;">BESTSELLER</span>
+      <div class="serum-img bg-orange">
+        <a href="vitaminc.html"><img src="vitaminc.jpg" width="100%"></a>
+      </div>
+      <h4>Vitamin C Serum</h4>
+      <p>Fades pigmentation & brightens skin</p>
+      <div class="rating">⭐ 4.8 <a href="#">See Reviews</a></div>
+      <div class="bottom">
+        <span>₹645</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- Duplicate this block up to 12 cards -->
+    <!-- CARD 2 -->
+    <div class="serum-card">
+      <span class="badge blue" style="background: white;">NEW LAUNCH</span>
+      <div class="serum-img bg-purple">
+        <a href="vitaminc.html"><img src="pdrnserum.jpg" width="100%"></a>
+      </div>
+      <h4>Cell Renewal Collagen-PDRN Serum</h4>
+      <p>Boosts natural cell renewal</p>
+      <div class="rating">⭐ 4.8 <a href="#">See Reviews</a></div>
+      <div class="bottom">
+        <span>₹695</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="serum-card">
+      <span class="badge orange" style="background: white;">NO.1</span>
+      <div class="serum-img bg-pink">
+        <a href="vitaminc.html"><img src="glutaserum.jpg" width="100%"></a>
+      </div>
+      <h4>10% Vit C – Gluta Advanced</h4>
+      <p>Brightens skin in 8 ways</p>
+      <div class="rating">⭐ 4.9 <a href="#">See Reviews</a></div>
+      <div class="bottom">
+        <span>₹645</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="serum-card">
+      <span class="badge blue" style="background: white;">NEW LAUNCH</span>
+      <div class="serum-img bg-purple">
+        <a href="vitaminc.html"><img src="niacinamideserum.jpg" width="100%"></a>
+      </div>
+      <h4>Cell Renewal Collagen-PDRN Serum</h4>
+      <p>Boosts natural cell renewal</p>
+      <div class="rating">⭐ 4.8 <a href="#">See Reviews</a></div>
+      <div class="bottom">
+        <span>₹695</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="serum-card">
+      <span class="badge blue" style="background: white;">NEW LAUNCH</span>
+      <div class="serum-img bg-purple">
+        <a href="vitaminc.html"><img src="retinolserum.jpg" width="100%"></a>
+      </div>
+      <h4>Cell Renewal Collagen-PDRN Serum</h4>
+      <p>Boosts natural cell renewal</p>
+      <div class="rating">⭐ 4.8 <a href="#">See Reviews</a></div>
+      <div class="bottom">
+        <span>₹695</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- CARD 6 -->
+    <div class="serum-card">
+      <span class="badge blue" style="background: white;">NEW LAUNCH</span>
+      <div class="serum-img bg-purple">
+        <a href="vitaminc.html"><img src="retinolserumadvd.jpg" width="100%"></a>
+      </div>
+      <h4>Cell Renewal Collagen-PDRN Serum</h4>
+      <p>Boosts natural cell renewal</p>
+      <div class="rating">⭐ 4.8 <a href="#">See Reviews</a></div>
+      <div class="bottom">
+        <span>₹695</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- CARD 7 -->
+    <div class="serum-card">
+      <span class="badge blue" style="background: white;">NEW LAUNCH</span>
+      <div class="serum-img bg-purple">
+        <a href="vitaminc.html"><img src="rapidrops.jpg" width="100%"></a>
+      </div>
+      <h4>Cell Renewal Collagen-PDRN Serum</h4>
+      <p>Boosts natural cell renewal</p>
+      <div class="rating">⭐ 4.8 <a href="#">See Reviews</a></div>
+      <div class="bottom">
+        <span>₹695</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- CARD 8 -->
+    <div class="serum-card">
+      <span class="badge blue" style="background: white;">NEW LAUNCH</span>
+      <div class="serum-img bg-purple">
+        <a href="vitaminc.html"><img src="brighteningserum.jpg" width="100%"></a>
+      </div>
+      <h4>Cell Renewal Collagen-PDRN Serum</h4>
+      <p>Boosts natural cell renewal</p>
+      <div class="rating">⭐ 4.8 <a href="#">See Reviews</a></div>
+      <div class="bottom">
+        <span>₹695</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- CARD 9 -->
+    <div class="serum-card">
+      <span class="badge blue" style="background: white;">NEW LAUNCH</span>
+      <div class="serum-img bg-purple">
+        <a href="vitaminc.html"><img src="acidserum.jpg" width="100%"></a>
+      </div>
+      <h4>Cell Renewal Collagen-PDRN Serum</h4>
+      <p>Boosts natural cell renewal</p>
+      <div class="rating">⭐ 4.8 <a href="#">See Reviews</a></div>
+      <div class="bottom">
+        <span>₹695</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- CARD 10 -->
+    <div class="serum-card">
+      <span class="badge blue" style="background: white;">NEW LAUNCH</span>
+      <div class="serum-img bg-purple">
+        <a href="vitaminc.html"><img src="exfoliatingserum.jpg" width="100%"></a>
+      </div>
+      <h4>Cell Renewal Collagen-PDRN Serum</h4>
+      <p>Boosts natural cell renewal</p>
+      <div class="rating">⭐ 4.8 <a href="#">See Reviews</a></div>
+      <div class="bottom">
+        <span>₹695</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- CARD 11 -->
+    <div class="serum-card">
+      <span class="badge blue" style="background: white;">NEW LAUNCH</span>
+      <div class="serum-img bg-purple">
+        <a href="vitaminc.html"><img src="acnecorrector.jpg" width="100%"></a>
+      </div>
+      <h4>Cell Renewal Collagen-PDRN Serum</h4>
+      <p>Boosts natural cell renewal</p>
+      <div class="rating">⭐ 4.8 <a href="#">See Reviews</a></div>
+      <div class="bottom">
+        <span>₹695</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- CARD 12 -->
+    <div class="serum-card">
+      <span class="badge blue" style="background: white;">NEW LAUNCH</span>
+      <div class="serum-img bg-purple">
+        <a href="vitaminc.html"><img src="eyecream.jpg" width="100%"></a>
+      </div>
+      <h4>Cell Renewal Collagen-PDRN Serum</h4>
+      <p>Boosts natural cell renewal</p>
+      <div class="rating">⭐ 4.8 <a href="#">See Reviews</a></div>
+      <div class="bottom">
+        <span>₹695</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <!-- ADD 9 MORE SAME CARDS (TOTAL = 12) -->
+
+  </div>
+</section>
+
+<!-- footer-->
+
+<footer class="safe-footer">
+
+  <div class="safe-footer-inner">
+
+    <!-- Column 1 -->
+    <div class="safe-footer-col">
+      <h4>Order & Support</h4>
+      <a href="#">Track My Order</a>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="safe-footer-col">
+      <h4>Information</h4>
+      <a href="#">Shipping & Returns</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">FAQs</a>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="safe-footer-col">
+      <h4>Contact Us</h4>
+      <a href="#">Affiliate Program</a>
+      <a href="#">Get in touch</a>
+      <a href="#">Store Locator</a>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="safe-footer-app">
+      <h4>Download the App now.</h4>
+
+      <div class="safe-footer-app-btns">
+
+
+        <img src="app1.jpeg" alt="App Store">
+        <img src="app2.jpeg" alt="Google Play">
+      </div>
+
+      <p>
+        Stay up to date with our latest offers and product launches & be the
+        first to get exclusive offers and sale information
+      </p>
+
+      
+    </div>
+
+  </div>
+
+</footer>
+</body>
+</html>

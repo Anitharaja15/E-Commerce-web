@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+
+<!-- icons-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+ 
+  <link rel = "stylesheet" href = "http://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css">
+<style>
+		
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: white;
+}
+
+/* NAVBAR */
+/* ===== SAFE CUSTOM NAVBAR (NO BOOTSTRAP CLASH) ===== */
+
+.fx-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #fff;
+  border-bottom: 2px solid #d60000;
+  top: 0;
+  z-index: 1000;
+}
+
+.fx-logo {
+  font-size: 36px;
+  font-family: Georgia, serif;
+}
+
+.fx-menu {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.fx-menu li {
+  font-weight: 600;
+  color: #445;
+  cursor: pointer;
+}
+
+.fx-new {
+  background: #e7ffe7;
+  color: #0a8;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.fx-pill {
+  background: #ffeb00;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+.fx-icons {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.fx-cart-wrap {
+  position: relative;
+}
+
+.fx-cart {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: orange;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+.fx-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #fff;
+  border-bottom: 2px solid #d60000;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+
+
+/* footer */
+
+.safe-footer {
+  background: #ffcf9c;
+  padding: 50px 60px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.safe-footer-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.safe-footer-col h4,
+.safe-footer-app h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.safe-footer-col a {
+  display: block;
+  text-decoration: none;
+  color: #000;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.safe-footer-col a:hover {
+  text-decoration: underline;
+}
+
+.safe-footer-app-btns {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.safe-footer-app-btns img {
+  height: 40px;
+  cursor: pointer;
+}
+
+.safe-footer-app p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.safe-footer-subscribe {
+  display: flex;
+  gap: 10px;
+}
+
+.safe-footer-subscribe input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+.safe-footer-subscribe button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+/* images */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.image-panels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 100vh;
+}
+
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel img {
+  max-width: 100%;
+  height: 100%;
+}
+
+/* Background colors */
+.pink { background: #ffc6c6; }
+.mint { background: #9ee7c8; }
+.lavender { background: #e7b9e9; }
+.teal { background: #8edbd6; }
+.lime { background: #e5ffa8; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .image-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+
+
+
+  <!-- NAVBAR -->
+<nav class="fx-navbar">
+  <div class="fx-logo">foxtale</div>
+
+  <ul class="fx-menu">
+   <a href="index.html"><li>Home</li></a>
+    <a href="serum.html"><li>Serums <span class="fx-new">NEW</span></li></a>
+    <li>Bodycare <span class="fx-pill">HULA HOOP</span></li>
+    <a href="giftset.html"><li>Gift Sets</li></a>
+    <a href="about.html"><li>About</li></a>
+  </ul>
+
+  <div class="fx-icons">
+    <i class="fa fa-search"></i>
+    <i class="fa fa-bolt"></i>
+    <span class="fx-cart-wrap">
+      <i class="fa fa-shopping-cart"></i>
+      <span class="fx-cart">0</span>
+    </span>
+  </div>
+</nav>
+
+
+
+<!--images-->
+<img src="about.jpg" width="100%">
+
+
+
+
+<div class="image-panels" style="margin-top: -10px">
+  <div class="panel pink"><img src="about1.jpg" alt=""></div>
+  <div class="panel mint"><img src="about2.jpg" alt=""></div>
+  <div class="panel lavender"><img src="about3.jpg" alt=""></div>
+  <div class="panel teal"><img src="about4.jpg" alt=""></div>
+  <div class="panel lime"><img src="about5.jpg" alt=""></div>
+</div>
+
+
+
+
+
+
+<!-- footer-->
+
+<footer class="safe-footer" style="margin-top:-20px">
+
+  <div class="safe-footer-inner">
+
+    <!-- Column 1 -->
+    <div class="safe-footer-col">
+      <h4>Order & Support</h4>
+      <a href="#">Track My Order</a>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="safe-footer-col">
+      <h4>Information</h4>
+      <a href="#">Shipping & Returns</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">FAQs</a>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="safe-footer-col">
+      <h4>Contact Us</h4>
+      <a href="#">Affiliate Program</a>
+      <a href="#">Get in touch</a>
+      <a href="#">Store Locator</a>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="safe-footer-app">
+      <h4>Download the App now.</h4>
+
+      <div class="safe-footer-app-btns">
+
+
+        <img src="app1.jpeg" alt="App Store">
+        <img src="app2.jpeg" alt="Google Play">
+      </div>
+
+      <p>
+        Stay up to date with our latest offers and product launches & be the
+        first to get exclusive offers and sale information
+      </p>
+
+      
+    </div>
+
+  </div>
+
+</footer>
+</body>
+</html>
